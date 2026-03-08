@@ -1,0 +1,2 @@
+Model,Task,Overall RMSE,Overall MAE,BP RMSE,BP R²,HR RMSE,HR R²
+FT-Transformer,Vital Forecasting,6.7544,5.2225,5.0972,0.8995,8.0786,0.6869

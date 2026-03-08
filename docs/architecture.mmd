@@ -1,0 +1,49 @@
+flowchart LR
+  subgraph Users[Users]
+    U[Stakeholders]
+  end
+
+  U -->|Web| Dashboard[Dashboard\n(Dash, Python)\nContainer App]
+  Dashboard -->|Reads/Writes| Storage[Azure Blob Storage / Data Lake]
+  Dashboard -->|Logs| AppInsights[Azure Application Insights]
+  Dashboard -->|Optional| PredictionAPI[Prediction API\n(FastAPI)\nApp Service]
+
+  subgraph ML[Modeling & Training]
+    Trainer[Model Trainer\n(LightGBM)\nContainer App]
+    LMT[LMT Analysis\n(Interpretable)\nContainer App]
+    Compare[Model Compare Runner\n(Container App)]
+    ModelRegistry[Azure Container Registry / Blob (models)]
+    SHAP[SHAP & Explainability\n(PNGs, artifacts)]
+  end
+
+  Trainer -->|Reads| Storage
+  Trainer -->|Saves models & artifacts| ModelRegistry
+  Trainer -->|Writes| SHAP
+  Trainer -->|Logs| AppInsights
+
+  LMT -->|Reads| Storage
+  LMT -->|Writes interpretability| SHAP
+  LMT -->|Logs| AppInsights
+
+  Compare -->|Reads metrics| ModelRegistry
+  Compare -->|Reads| Storage
+  Compare -->|Writes comparison CSVs| ModelRegistry
+
+  subgraph Orchestration[Orchestration]
+    Orchestrator[Orchestrator / Scheduler\n(CLI / Container App)]
+    DataGen[Data Generator\n(Function App / Timer Trigger)]
+  end
+
+  Orchestrator -->|Trigger| Trainer
+  Orchestrator -->|Trigger| LMT
+  Orchestrator -->|Trigger| DataGen
+  DataGen -->|Writes synthetic / ETL output| Storage
+
+  %% Cross-cutting
+  AppInsights -->|Monitoring| Ops[Operations]
+  ModelRegistry -->|Pull models for serving| PredictionAPI
+  Storage -->|Source of truth| Ops
+
+  classDef azure fill:#f2f9ff,stroke:#2b7cff;
+  class Dashboard,Trainer,LMT,Compare,Orchestrator,PredictionAPI azure;
+  class Storage,ModelRegistry,AppInsights,SHAP azure;

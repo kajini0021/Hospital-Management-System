@@ -1,0 +1,12 @@
+feature,importance
+bmi,3886
+avg_glucose,3474
+age,3168
+num_medications,1154
+total_tests,678
+abnormal_pct,667
+smoking_enc,596
+gender_enc,482
+surgery_required,395
+num_chronic,361
+icu_stay,139

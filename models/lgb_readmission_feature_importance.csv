@@ -1,0 +1,17 @@
+feature,importance
+total_cost,2623
+bmi,2556
+age,2223
+department_enc,1338
+length_of_stay_days,1149
+blood_group_enc,993
+insurance_enc,703
+total_lab_tests,688
+patient_satisfaction,651
+admission_type_enc,568
+abnormal_ratio,416
+gender_enc,281
+severity_enc,259
+num_chronic,229
+surgery_required,185
+icu_stay,138
